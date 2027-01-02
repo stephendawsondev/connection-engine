@@ -92,6 +92,9 @@ AUTHENTICATION_BACKENDS = [
 
 ACCOUNT_SIGNUP_FIELDS = ["email*", "username*", "password1*", "password2*"]
 ACCOUNT_LOGIN_METHODS = {"email", "username"}
+# Traefik is the one proxy in front of the site. Without this, allauth's sign-in
+# limits would count every visitor as the same address.
+ALLAUTH_TRUSTED_PROXY_COUNT = 1
 LOGIN_URL = "/accounts/login/"
 LOGIN_REDIRECT_URL = "/"
 LOGOUT_REDIRECT_URL = "/"
